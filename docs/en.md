@@ -1,6 +1,6 @@
 # EDF Energy UK
 
-Tarifs Economy 7 / GoElectric + consommation
+Economy 7 / GoElectric rates and consumption from your EDF Energy UK account (cloud, United Kingdom only).
 
 ## Installation
 
@@ -10,11 +10,23 @@ Tarifs Economy 7 / GoElectric + consommation
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and fill in:
+
+- **Account number**: your EDF Energy account number (`A-12345678`);
+- **API key**: the key of your online account (stored as a secret);
+- **Refresh interval**: how often the account is read (5 minutes minimum, 30 by default).
+
+Save, then use **Test the connection** to check the credentials.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+The **EDF Energy account** device appears in the Discovery tab. Create it to get: day unit rate, night unit rate (equal to the day rate on a single-rate tariff), standing charge (all in pounds) and the latest daily consumption in kWh. Rates are in £ per kWh and £ per day.
+
+## Scenes and dashboards
+
+- Triggers: **Rates changed** (variables `tariff_code`, `day_rate`, `night_rate`, `standing_charge`) and **New daily consumption** (`date`, `kwh`).
+- Action: **Refresh EDF data** reads the account at once and returns the tariff code, the rates and the latest consumption.
+- Widget **EDF Energy**: tariff, rates, daily consumption and a refresh button.
 
 ## Help
 

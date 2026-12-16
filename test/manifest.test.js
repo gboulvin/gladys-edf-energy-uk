@@ -30,7 +30,7 @@ const allFields = [
 ];
 
 // Actions registered outside the blueprints (see index.js).
-const REGISTRY_LEVEL_ACTIONS = ['identify'];
+const REGISTRY_LEVEL_ACTIONS = [];
 
 // Manifest fields older Gladys releases reject as unknown, with the first
 // release accepting them. The store validator refuses a manifest whose
@@ -82,7 +82,7 @@ test('declaring catalog categories requires Gladys >= 4.86.0', () => {
 
 test('declaring scene triggers, scene actions or widgets requires Gladys >= 5.1.0', () => {
   const declared = CAPABILITY_FIELDS.filter((field) => manifest[field] !== undefined);
-  assert.ok(declared.length > 0, 'the template demonstrates the capability fields');
+  assert.ok(declared.length > 0);
   assert.ok(
     isAtLeast(minGladysVersion(), CAPABILITY_MIN_GLADYS_VERSION),
     `${declared.join(', ')} requires gladys_version >= 5.1.0, got "${manifest.gladys_version}"`,
@@ -201,4 +201,26 @@ test('field placeholders are multi-language objects', () => {
     assert.equal(typeof field.placeholder, 'object', `field "${field.key}": placeholder`);
     assert.ok(field.placeholder.en, `field "${field.key}": placeholder needs an English text`);
   }
+});
+
+test('countries requires Gladys >= 5.3.0, and the service is UK only', () => {
+  assert.deepEqual(manifest.countries, ['GB']);
+  assert.ok(isAtLeast(minGladysVersion(), [5, 3, 0]));
+  assert.deepEqual(manifest.transports, ['cloud']);
+});
+
+test('every multi-language text comes in en, fr, de and es', () => {
+  const missing = [];
+  const walk = (node, path) => {
+    if (node && typeof node === 'object') {
+      if ('en' in node && typeof node.en === 'string') {
+        for (const lang of ['fr', 'de', 'es']) {
+          if (typeof node[lang] !== 'string') missing.push(`${path}.${lang}`);
+        }
+      }
+      for (const [key, value] of Object.entries(node)) walk(value, `${path}.${key}`);
+    }
+  };
+  walk(manifest, 'manifest');
+  assert.deepEqual(missing, []);
 });
