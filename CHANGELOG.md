@@ -15,6 +15,10 @@ the notes of the version's GitHub Release.
 - EDF Energy UK integration: day and night unit rates (Economy 7, GoElectric), standing charge and latest daily consumption read from the EDF (Kraken) cloud API, with the `rates_changed` and `new_consumption` scene triggers, the `refresh_data` scene action, the `edf_status` dashboard widget and a connection test button.
 - United Kingdom only (`countries: ["GB"]`), cloud transport, descriptions in English, French, German and Spanish.
 
+### Fixed
+
+- The `account_number` config field uses the `string` type (`text` is not accepted by the store).
+
 ### Changed
 
 - The template demo code (weather, plug, light, camera...) is removed.
