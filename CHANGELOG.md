@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-16
+
 ### Added
 
 - EDF Energy UK integration: day and night unit rates (Economy 7, GoElectric), standing charge and latest daily consumption read from the EDF (Kraken) cloud API, with the `rates_changed` and `new_consumption` scene triggers, the `refresh_data` scene action, the `edf_status` dashboard widget and a connection test button.
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 - The template demo code (weather, plug, light, camera...) is removed.
 - Dependency `@gladysassistant/integration-sdk` checked: 0.16.1 is already the latest version.
 
-[Unreleased]: https://github.com/gboulvin/gladys-edf-energy-uk/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-edf-energy-uk/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-edf-energy-uk/releases/tag/v1.1.0
